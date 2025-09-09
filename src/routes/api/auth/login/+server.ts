@@ -1,14 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
-import { initializeDatabase } from '$lib/server/database';
 import { UserRepository } from '$lib/server/repositories/UserRepository';
 import { generateToken } from '$lib/utils/auth';
 import { loginSchema } from '$lib/utils/validation';
 
 export const POST: RequestHandler = async ({ request, cookies }) => {
 	try {
-		await initializeDatabase();
-
 		const data = await request.json();
 		const result = loginSchema.safeParse(data);
 

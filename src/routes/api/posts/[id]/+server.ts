@@ -1,15 +1,12 @@
 // 게시글 상세 조회
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
-import { initializeDatabase } from '$lib/server/database.js';
 import { PostRepository } from '$lib/server/repositories/PostRepository.js';
 import { getAuthUser } from '$lib/utils/auth';
 import { postSchema } from '$lib/utils/validation.js';
 
 export const GET: RequestHandler = async ({ params }) => {
 	try {
-		await initializeDatabase();
-
 		const postId = parseInt(params.id);
 		console.log(params.id);
 		if (isNaN(postId)) {
@@ -32,8 +29,6 @@ export const GET: RequestHandler = async ({ params }) => {
 
 export const PUT: RequestHandler = async (event) => {
 	try {
-		await initializeDatabase();
-
 		const user = getAuthUser(event);
 		const postId = parseInt(event.params.id);
 
@@ -74,8 +69,6 @@ export const PUT: RequestHandler = async (event) => {
 
 export const DELETE: RequestHandler = async ({ params }) => {
 	try {
-		await initializeDatabase();
-
 		const postId = parseInt(params.id);
 		console.log(params.id);
 		if (isNaN(postId)) {

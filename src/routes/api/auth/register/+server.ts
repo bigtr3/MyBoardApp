@@ -1,13 +1,10 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { initializeDatabase } from '$lib/server/database.js';
 import { UserRepository } from '$lib/server/repositories/UserRepository.js';
 import { registerSchema } from '$lib/utils/validation.js';
 
 export const POST: RequestHandler = async ({ request }) => {
 	try {
-		await initializeDatabase();
-
 		const data = await request.json();
 		const result = registerSchema.safeParse(data);
 

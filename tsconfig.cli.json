@@ -1,0 +1,18 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "allowImportingTsExtensions": false,
+    "verbatimModuleSyntax": false,
+    "outDir": "dist-cli",
+    "noEmit": false,
+    "sourceMap": false,
+    "declaration": false
+  },
+  "include": [
+    "src/lib/server/**/*.ts",
+    "src/migrations/**/*.ts",
+    "data-source.ts"
+  ]
+}

@@ -14,7 +14,12 @@
 		"lint": "prettier --check . && eslint .",
 		"test:unit": "vitest",
 		"test": "npm run test:unit -- --run && npm run test:e2e",
-		"test:e2e": "playwright test"
+		"test:e2e": "playwright test",
+		"build:cli": "tsc -p tsconfig.cli.json",
+		"typeorm": "typeorm -d dist-cli/data-source.js",
+		"db:migration:generate": "npm run build:cli && npm run typeorm -- migration:generate",
+		"db:migration:run": "npm run build:cli && npm run typeorm -- migration:run",
+		"db:migration:revert": "npm run build:cli && npm run typeorm -- migration:revert"
 	},
 	"devDependencies": {
 		"@eslint/compat": "^1.2.5",
@@ -39,6 +44,8 @@
 		"svelte": "^5.0.0",
 		"svelte-check": "^4.0.0",
 		"tailwindcss": "^3.4.0",
+		"ts-node": "^10.9.2",
+		"tsconfig-paths": "^4.2.0",
 		"typescript": "^5.0.0",
 		"typescript-eslint": "^8.20.0",
 		"vite": "^7.0.4",

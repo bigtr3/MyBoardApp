@@ -1,6 +1,5 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { initializeDatabase } from '$lib/server/database.js';
 import { UserRepository } from '$lib/server/repositories/UserRepository.js';
 import { getAuthUser } from '$lib/utils/auth.js';
 
@@ -11,7 +10,6 @@ export const GET: RequestHandler = async ({ ...event }) => {
 			return json({ error: '인증되지 않은 사용자입니다' }, { status: 401 });
 		}
 
-		await initializeDatabase();
 		const userRepo = new UserRepository();
 		const user = await userRepo.findById(authUser.userId);
 

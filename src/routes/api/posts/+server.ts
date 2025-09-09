@@ -1,14 +1,11 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from '@sveltejs/kit';
-import { initializeDatabase } from '$lib/server/database.js';
 import { PostRepository } from '$lib/server/repositories/PostRepository.js';
 import { getAuthUser } from '$lib/utils/auth.js';
 import { postSchema } from '$lib/utils/validation.js';
 
 export const GET: RequestHandler = async () => {
 	try {
-		await initializeDatabase();
-
 		const postRepo = new PostRepository();
 		const posts = await postRepo.findAllPosts();
 
@@ -21,8 +18,6 @@ export const GET: RequestHandler = async () => {
 
 export const POST: RequestHandler = async (event) => {
 	try {
-		await initializeDatabase();
-
 		const user = getAuthUser(event);
 		if (!user) {
 			return json({ error: '로그인이 필요합니다' }, { status: 401 });

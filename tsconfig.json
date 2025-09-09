@@ -14,12 +14,7 @@
 		"emitDecoratorMetadata": true,
 		"allowImportingTsExtensions": true,
 		"noEmit": true,
-		"types": ["@sveltejs/kit"],
-		"baseUrl": ".",
-		"paths": {
-			"$lib": ["src/lib"],
-			"$lib/*": ["src/lib/*"]
-		}
+		"types": ["@sveltejs/kit"]
 	},
 	"include": ["src/**/*", "tests/**/*", "**/*.spec.ts", "**/*.test.ts"],
 	"exclude": ["node_modules/**"]
